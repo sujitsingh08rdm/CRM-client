@@ -1,0 +1,349 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap");
+@import "tailwindcss";
+
+/* Toggle dark theme with <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────── THEME VARIABLES ───────────── */
+:root {
+  /* LIGHT — white + black */
+  --nb-bg: #f5f5f5;
+  --nb-surface: #ffffff;
+  --nb-ink: #000000;
+  --nb-muted: #5c5c5c;
+  --nb-line: #000000;
+  --nb-accent: #000000;
+  --nb-accent-ink: #ffffff;
+  --nb-select: #e5e5e5;
+  --nb-shadow: #000000;
+}
+
+.dark {
+  /* DARK — black + gold */
+  --nb-bg: #000000;
+  --nb-surface: #121212;
+  --nb-ink: #fff8db;
+  --nb-muted: #c0b17c;
+  --nb-line: #fff4c8;
+  --nb-accent: #fecd1e;
+  --nb-accent-ink: #000000;
+  --nb-select: #332600;
+  --nb-shadow: #fecd1e;
+}
+
+/* ───────────── DESIGN TOKENS → Tailwind utilities ───────────── */
+@theme inline {
+  --color-nb-bg: var(--nb-bg);
+  --color-nb-surface: var(--nb-surface);
+  --color-nb-ink: var(--nb-ink);
+  --color-nb-muted: var(--nb-muted);
+  --color-nb-line: var(--nb-line);
+  --color-nb-accent: var(--nb-accent);
+  --color-nb-accent-ink: var(--nb-accent-ink);
+  --color-nb-select: var(--nb-select);
+
+  --shadow-nb-sm: 2px 2px 0 0 var(--nb-shadow);
+  --shadow-nb: 4px 4px 0 0 var(--nb-shadow);
+  --shadow-nb-lg: 6px 6px 0 0 var(--nb-shadow);
+  --shadow-nb-xl: 10px 10px 0 0 var(--nb-shadow);
+}
+
+@theme {
+  --color-gold-50: #fff8db;
+  --color-gold-100: #ffefa8;
+  --color-gold-200: #ffe066;
+  --color-gold-300: #ffd43b;
+  --color-gold-400: #ffc700;
+  --color-gold-500: #f5b800;
+  --color-gold-600: #cc9600;
+  --color-gold-700: #997000;
+  --color-gold-800: #664b00;
+  --color-gold-900: #332600;
+
+  --color-ink-50: #ffffff;
+  --color-ink-100: #f5f5f5;
+  --color-ink-200: #e5e5e5;
+  --color-ink-300: #bdbdbd;
+  --color-ink-400: #8a8a8a;
+  --color-ink-500: #5c5c5c;
+  --color-ink-600: #3a3a3a;
+  --color-ink-700: #222222;
+  --color-ink-800: #121212;
+  --color-ink-900: #000000;
+
+  --color-ok: #22c55e;
+  --color-warn: #ff9f1c;
+  --color-bad: #ff4d4d;
+  --color-info: #4da3ff;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-nb: 14px;
+  --radius-nb-lg: 24px;
+  --radius-pill: 9999px;
+
+  --text-nb-meta: 0.6875rem;
+  --text-nb-meta--line-height: 1rem;
+
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@layer base {
+  html {
+    @apply font-mono antialiased;
+  }
+  body {
+    @apply bg-nb-bg text-nb-ink text-sm;
+  }
+  ::selection {
+    @apply bg-nb-accent text-nb-accent-ink;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-nb-accent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+/* ───────────── TYPOGRAPHY ───────────── */
+@utility nb-h1 {
+  @apply font-display font-bold text-4xl md:text-5xl leading-tight tracking-tight text-nb-ink;
+}
+@utility nb-h2 {
+  @apply font-display font-bold text-2xl md:text-3xl leading-snug text-nb-ink;
+}
+@utility nb-h3 {
+  @apply font-display font-bold text-xl text-nb-ink;
+}
+@utility nb-p {
+  @apply font-mono text-sm leading-relaxed text-nb-ink max-w-prose;
+}
+
+@utility nb-p-muted {
+  @apply font-mono text-sm leading-relaxed text-nb-muted max-w-prose;
+}
+@utility nb-meta {
+  @apply font-mono text-nb-meta text-nb-muted;
+}
+@utility nb-link {
+  @apply font-bold underline decoration-3 underline-offset-4 decoration-nb-accent hover:bg-nb-accent hover:text-nb-accent-ink transition-colors;
+}
+@utility nb-code {
+  @apply font-mono text-xs bg-nb-select border-2 border-nb-line rounded-md px-1.5 py-0.5;
+}
+
+/* ───────────── BUTTONS ───────────── */
+@utility nb-btn {
+  @apply inline-flex items-center justify-center gap-2 select-none cursor-pointer
+         font-mono font-bold text-sm px-5 py-2.5
+         border-3 border-nb-line rounded-nb bg-nb-surface text-nb-ink shadow-nb
+         transition-all duration-100 ease-snap
+         hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb-lg
+         active:translate-x-1 active:translate-y-1 active:shadow-none
+         disabled:opacity-50 disabled:pointer-events-none;
+}
+@utility nb-btn-primary {
+  @apply nb-btn bg-nb-accent text-nb-accent-ink;
+}
+@utility nb-btn-gold {
+  @apply nb-btn bg-gold-400 text-black;
+}
+@utility nb-btn-info {
+  @apply nb-btn bg-info text-black;
+}
+@utility nb-btn-danger {
+  @apply nb-btn bg-bad text-black;
+}
+@utility nb-btn-ghost {
+  @apply nb-btn bg-transparent shadow-none hover:shadow-nb;
+}
+@utility nb-btn-sm {
+  @apply px-3 py-1.5 text-xs rounded-lg border-2;
+}
+@utility nb-btn-lg {
+  @apply px-7 py-3.5 text-base;
+}
+@utility nb-btn-icon {
+  @apply nb-btn p-0! w-11 h-11 rounded-full;
+}
+@utility nb-btn-block {
+  @apply w-full;
+}
+
+/* ───────────── FORMS ───────────── */
+@utility nb-label {
+  @apply block mb-1.5 font-mono font-bold text-xs text-nb-ink;
+}
+@utility nb-input {
+  @apply w-full font-mono text-sm px-4 py-2.5
+         bg-nb-surface text-nb-ink placeholder:text-nb-muted
+         border-3 border-nb-line rounded-nb shadow-nb-sm
+         transition-all duration-100
+         focus:outline-none focus:shadow-nb focus:-translate-x-0.5 focus:-translate-y-0.5;
+}
+@utility nb-textarea {
+  @apply nb-input min-h-30 resize-y;
+}
+@utility nb-select {
+  @apply nb-input;
+}
+@utility nb-input-pill {
+  @apply nb-input rounded-pill px-6;
+}
+@utility nb-input-gold {
+  @apply nb-input-pill bg-gold-200 text-black placeholder:text-black/60;
+}
+@utility nb-input-error {
+  @apply border-bad! shadow-[2px_2px_0_0_#ff4d4d]!;
+}
+@utility nb-help {
+  @apply mt-1 font-mono text-nb-meta text-nb-muted;
+}
+@utility nb-help-error {
+  @apply mt-1 font-mono text-nb-meta font-bold text-bad;
+}
+@utility nb-check {
+  @apply appearance-none w-5 h-5 border-3 border-nb-line rounded-md bg-nb-surface cursor-pointer
+         checked:bg-nb-accent checked:shadow-[inset_0_0_0_3px_var(--nb-surface)];
+}
+
+/* ───────────── SURFACES ───────────── */
+@utility nb-card {
+  @apply bg-nb-surface text-nb-ink border-3 border-nb-line rounded-nb-lg shadow-nb p-5;
+}
+@utility nb-card-flat {
+  @apply bg-nb-surface border-3 border-nb-line rounded-nb-lg p-5;
+}
+@utility nb-card-hover {
+  @apply nb-card transition-all duration-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-nb-lg cursor-pointer;
+}
+@utility nb-panel {
+  @apply bg-nb-bg border-3 border-nb-line rounded-nb-lg overflow-hidden;
+}
+@utility nb-divider {
+  @apply border-t-3 border-nb-line;
+}
+@utility nb-statusbar {
+  @apply bg-info text-black border-b-3 border-nb-line px-6 py-3 font-bold;
+}
+
+/* ───────────── NAVIGATION ───────────── */
+@utility nb-sidebar {
+  @apply flex flex-col items-center gap-4 py-6 px-3 bg-nb-surface border-3 border-nb-line rounded-pill shadow-nb;
+}
+@utility nb-nav-item {
+  @apply flex flex-col items-center gap-1 p-2 rounded-nb font-mono text-nb-meta text-nb-muted cursor-pointer transition-colors hover:text-nb-ink;
+}
+@utility nb-nav-item-active {
+  @apply nb-nav-item bg-nb-accent text-nb-accent-ink font-bold hover:text-nb-accent-ink;
+}
+
+/* ───────────── LISTS / CHAT ───────────── */
+@utility nb-list-item {
+  @apply flex items-center gap-3 p-3 rounded-nb cursor-pointer transition-colors hover:bg-nb-select;
+}
+@utility nb-list-item-active {
+  @apply nb-list-item bg-info text-black hover:bg-info;
+}
+@utility nb-bubble {
+  @apply max-w-[75%] px-5 py-4 font-mono text-xs bg-nb-surface text-nb-ink border-3 border-nb-line rounded-nb shadow-nb-sm;
+}
+@utility nb-bubble-in {
+  @apply nb-bubble self-start;
+}
+@utility nb-bubble-out {
+  @apply nb-bubble self-end;
+}
+@utility nb-bubble-file {
+  @apply nb-bubble-in p-3 w-64;
+}
+
+/* ───────────── AVATAR + STATUS DOT ───────────── */
+@utility nb-avatar {
+  @apply relative inline-block w-12 h-12 rounded-full border-3 border-nb-line bg-gold-300;
+  & > img {
+    @apply w-full h-full rounded-full object-cover;
+  }
+}
+@utility nb-dot {
+  @apply absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full border-2 border-nb-line;
+}
+@utility nb-dot-online {
+  @apply nb-dot bg-ok;
+}
+@utility nb-dot-busy {
+  @apply nb-dot bg-bad;
+}
+@utility nb-dot-offline {
+  @apply nb-dot bg-ink-300;
+}
+
+/* ───────────── BADGES / CHIPS ───────────── */
+@utility nb-badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-0.5 font-mono font-bold text-nb-meta border-2 border-nb-line rounded-pill bg-nb-surface text-nb-ink;
+}
+@utility nb-badge-gold {
+  @apply nb-badge bg-gold-400 text-black;
+}
+@utility nb-badge-ok {
+  @apply nb-badge bg-ok text-black;
+}
+@utility nb-badge-warn {
+  @apply nb-badge bg-warn text-black;
+}
+@utility nb-badge-bad {
+  @apply nb-badge bg-bad text-black;
+}
+@utility nb-badge-info {
+  @apply nb-badge bg-info text-black;
+}
+@utility nb-chip {
+  @apply nb-badge cursor-pointer hover:bg-nb-select;
+}
+@utility nb-chip-active {
+  @apply nb-badge bg-nb-accent text-nb-accent-ink;
+}
+
+/* ───────────── TABLE ───────────── */
+@utility nb-table-wrap {
+  @apply overflow-x-auto border-3 border-nb-line rounded-nb-lg shadow-nb bg-nb-surface;
+}
+@utility nb-table {
+  @apply w-full text-left text-sm;
+  & th {
+    @apply px-4 py-3 font-bold border-b-3 border-nb-line bg-nb-accent text-nb-accent-ink;
+  }
+  & td {
+    @apply px-4 py-3 border-b-2 border-nb-line/20;
+  }
+  & tbody tr:hover {
+    @apply bg-nb-select;
+  }
+}
+
+/* ───────────── ALERTS / MODAL ───────────── */
+@utility nb-alert {
+  @apply flex items-start gap-3 p-4 border-3 border-nb-line rounded-nb shadow-nb bg-nb-surface text-nb-ink;
+}
+@utility nb-alert-ok {
+  @apply nb-alert bg-ok text-black;
+}
+@utility nb-alert-warn {
+  @apply nb-alert bg-warn text-black;
+}
+@utility nb-alert-bad {
+  @apply nb-alert bg-bad text-black;
+}
+@utility nb-alert-info {
+  @apply nb-alert bg-info text-black;
+}
+@utility nb-overlay {
+  @apply fixed inset-0 z-40 bg-black/60;
+}
+@utility nb-modal {
+  @apply nb-card fixed z-50 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-lg shadow-nb-xl;
+}
