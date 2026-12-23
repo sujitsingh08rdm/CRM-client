@@ -3,7 +3,7 @@ import { type ReactNode } from "react";
 interface PageHeaderPropInterface {
   title: string;
   subtitle: string;
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 const PageHeader = ({ title, subtitle, children }: PageHeaderPropInterface) => {

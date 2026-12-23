@@ -19,9 +19,9 @@ export const STAGE_STYLES = {
     bar: "bg-amber-500",
   },
   Won: {
-    dot: "bg-brand-500",
-    badge: "bg-brand-50 text-brand-700",
-    bar: "bg-brand-500",
+    dot: "bg-lime-500",
+    badge: "bg-lime-50 text-lime-700",
+    bar: "bg-lime-500",
   },
   Lost: {
     dot: "bg-rose-500",
