@@ -15,7 +15,7 @@ import {
   X,
 } from "lucide-react";
 import PageHeader from "../../../components/PageHeader";
-import StatsTile from "./StatsTile";
+import StatsTile from "../../../components/StatsTile";
 import {
   LEAD_PRIORITIES,
   LEAD_SOURCES,
@@ -414,7 +414,7 @@ const Leads = () => {
                     className={PRIORITY_STYLES[lead.priority as LeadPriority]}
                   >
                     {lead.priority}
-                  </Badge>{" "}
+                  </Badge>
                   <Badge>{lead.source}</Badge>
                 </div>
                 <div className="mt-4 flex items-center justify-between border-t pt-4">
