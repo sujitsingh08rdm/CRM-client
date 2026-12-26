@@ -51,7 +51,7 @@ export const LEAD_SOURCES = [
   "Other",
 ];
 
-export const TASK_STATUSES = ["Pending", "In Progress", "Completed"];
+export const TASK_STATUSES = ["Pending", "In-Progress", "Completed"];
 export const TASK_PRIORITIES = ["Low", "Medium", "High"];
 
 export const PRIORITY_STYLES = {
