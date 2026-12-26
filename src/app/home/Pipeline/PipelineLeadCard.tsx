@@ -1,5 +1,5 @@
 import { Avatar } from "../../../components/Avatar";
-import { Building2, GripVertical } from "lucide-react";
+import { Building2, GripVertical, Sparkles } from "lucide-react";
 import { cn, currency } from "../../../libs/utils";
 import { Badge } from "../../../components/Badge";
 import { PRIORITY_STYLES, type LeadPriority } from "../../../libs/constants";
@@ -8,7 +8,7 @@ const PipelineLeadCard = ({ lead, dragHandle, overlay }: any) => {
   return (
     <div
       className={cn(
-        "rounded-2xl border border-nb-line/60 bg-nb-surface p-3.5",
+        "group rounded-2xl border border-nb-line/60 bg-nb-surface p-3.5",
         overlay ? "rotate-2 shadow-lg shadow-nb-accent" : "hover:shadow-lg",
       )}
     >
@@ -45,6 +45,16 @@ const PipelineLeadCard = ({ lead, dragHandle, overlay }: any) => {
           {lead.priority}
         </Badge>
       </div>
+      {!overlay && (
+        <button
+          // onClick={suggest}
+          // disabled={suggesting}
+          className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-nb-accent py-1.5 text-xs font-medium text-nb-surface opacity-0 transition group-hover:opacity-100 disabled:opacity-60"
+        >
+          <Sparkles className={cn("h-3.5 w-3.5", true && "animate-pulse")} />
+          AI suggest next step
+        </button>
+      )}
     </div>
   );
 };
