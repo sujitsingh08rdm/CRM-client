@@ -8,6 +8,8 @@ import Dashboard from "./app/home/Dashboard/Dashboard";
 import AppLayout from "./app/home/AppLayout";
 import Leads from "./app/home/Leads/Leads";
 import Pipeline from "./app/home/Pipeline/Pipeline";
+import Contacts from "./app/home/Contacts/Contacts";
+import Tasks from "./app/home/Tasks/Tasks";
 
 const App = () => {
   return (
@@ -29,6 +31,8 @@ const App = () => {
             <Route path="/" element={<Dashboard />} />
             <Route path="/leads" element={<Leads />} />
             <Route path="/pipeline" element={<Pipeline />} />
+            <Route path="/contacts" element={<Contacts />} />
+            <Route path="/tasks" element={<Tasks />} />
           </Route>
           {/* Fallback */}
           <Route path="*" element={<NotFound />} />

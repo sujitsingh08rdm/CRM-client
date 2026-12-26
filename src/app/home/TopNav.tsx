@@ -64,7 +64,7 @@ const TopNav = ({ onMenuClick }: any) => {
         <div>
           <ThemeToggle />
         </div>
-        <div className="rounded-full nb-btn-icon">
+        <div className="rounded-full nb-btn-icon z-50">
           <Dropdown
             trigger={
               <button className="flex h-10 w-10 items-center justify-center rounded-full border border-nb-border bg-nb-surface text-nb-ink transition cursor-pointer">

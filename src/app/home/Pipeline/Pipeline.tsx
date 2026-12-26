@@ -6,14 +6,7 @@ import {
   useSensors,
   closestCorners,
 } from "@dnd-kit/core";
-import {
-  SortableContext,
-  useSortable,
-  arrayMove,
-  verticalListSortingStrategy,
-} from "@dnd-kit/sortable";
-import { CSS } from "@dnd-kit/utilities";
-import { GripVertical } from "lucide-react";
+import { arrayMove } from "@dnd-kit/sortable";
 import { useEffect, useState } from "react";
 import { PIPELINE_STAGES } from "../../../libs/constants";
 import fetcher from "../../../libs/fetcher";
@@ -26,8 +19,17 @@ import StatsTile from "../../../components/StatsTile";
 import { DollarSign, Layers, Target, TrendingUp } from "lucide-react";
 import PipelineColumns from "./PipelineColumns";
 import PipelineLeadCard from "./PipelineLeadCard";
+import { useRef } from "react";
+import httpRequest from "../../../libs/http-request";
+import { toast } from "sonner";
 
 type Board = Record<string, any>;
+
+interface ReorderUpdate {
+  id: string;
+  status: string;
+  order: number;
+}
 
 const toBoard = (leads: any) => {
   const board: Board = Object.fromEntries(
@@ -42,6 +44,7 @@ const toBoard = (leads: any) => {
 const Pipeline = () => {
   const { data, isLoading, error } = useSWR(["/api/leads", {}], fetcher);
   const [board, setBoard] = useState<Board | null>(null);
+  const snapshot = useRef<Board | null>(null);
 
   const [activeId, setActiveId] = useState<string | number | null>(null);
   const sensors = useSensors(
@@ -68,24 +71,81 @@ const Pipeline = () => {
     );
   }
 
-  const handleDragEnd = ({ active, over }: any) => {
+  const handleDragEnd = async ({ active, over }: any) => {
     setActiveId(null);
-    if (!over || !board) return;
+
+    if (!over || !board) {
+      setBoard(snapshot.current);
+      return;
+    }
+
     const stage = findContainer(over.id);
+
     if (!stage) return;
+
     const items = board[stage];
+
     const oldIdx = items.findIndex((l: any) => l._id === active.id);
     const newIdx = items.findIndex((l: any) => l._id === over.id);
-    if (oldIdx === -1 || newIdx === -1) return;
-    setBoard({ ...board, [stage]: arrayMove(items, oldIdx, newIdx) });
-  };
 
+    const reordered =
+      oldIdx !== -1 && newIdx !== -1 ? arrayMove(items, oldIdx, newIdx) : items;
+
+    const next: Board = {
+      ...board,
+      [stage]: reordered,
+    };
+
+    setBoard(next);
+
+    const updates: ReorderUpdate[] = [];
+
+    PIPELINE_STAGES.forEach((s) => {
+      next[s].forEach((l: any, order: any) => {
+        updates.push({
+          id: l._id,
+          status: s,
+          order,
+        });
+      });
+    });
+
+    try {
+      await httpRequest.patch("/api/leads/reorder", { updates });
+    } catch (error) {
+      setBoard(snapshot.current);
+      toast.error("Could not save pipeline. Changes undone.");
+    }
+  };
   const findContainer = (id: any) => {
     if (!board) {
       return undefined;
     }
     if (id in board) return id;
     return PIPELINE_STAGES.find((s) => board[s].some((l: any) => l._id === id));
+  };
+
+  const handleDragOver = ({ active, over }: any) => {
+    if (!over) return;
+    const from = findContainer(active.id);
+    const to = findContainer(over.id);
+    if (!from || !to || from === to) return;
+    setBoard((prev) => {
+      if (!prev) {
+        return;
+      }
+      const fromItems = [...prev[from]];
+      const toItems = [...prev[to]];
+      const idx = fromItems.findIndex((l) => l._id === active.id);
+      if (idx === -1) return prev;
+      const [moved] = fromItems.splice(idx, 1);
+      const overIdx = toItems.findIndex((l) => l._id === over.id);
+      toItems.splice(overIdx === -1 ? toItems.length : overIdx, 0, {
+        ...moved,
+        status: to,
+      });
+      return { ...prev, [from]: fromItems, [to]: toItems };
+    });
   };
 
   // KPI Computations
@@ -131,13 +191,24 @@ const Pipeline = () => {
       <DndContext
         sensors={sensors}
         collisionDetection={closestCorners}
-        onDragStart={({ active }) => setActiveId(active.id)}
+        onDragStart={({ active }) => {
+          snapshot.current = board;
+          setActiveId(active.id);
+        }}
+        onDragCancel={() => {
+          setBoard(snapshot.current);
+          setActiveId(null);
+        }}
+        onDragOver={handleDragOver}
         onDragEnd={handleDragEnd}
-        onDragCancel={() => setActiveId(null)}
       >
         <div className="flex gap-4 overflow-x-auto pb-4">
           {PIPELINE_STAGES.map((stage) => (
-            <PipelineColumns stage={stage} key={stage} leads={board?.[stage]} />
+            <PipelineColumns
+              stage={stage}
+              key={stage}
+              leads={board?.[stage] || []}
+            />
           ))}
         </div>
         <DragOverlay>
