@@ -11,7 +11,7 @@ const PageHeader = ({ title, subtitle, children }: PageHeaderPropInterface) => {
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       {/* Lead title Left side */}
       <div>
-        <h2 className="nb-h2">{title}</h2>
+        <h2 className="nb-h2 capitalize">{title}</h2>
         <p className="nb-p">{subtitle}</p>
       </div>
       {/* Functionality right side */}
