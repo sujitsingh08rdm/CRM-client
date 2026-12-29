@@ -12,6 +12,12 @@ export const useAuthStore = create<any>()((set) => ({
     set({ user: response.data.user, isAuthenticated: true });
   },
 
+  // Update user
+  updateUser: async (data: any) => {
+    const response = await httpRequest.put("/api/auth/update-user", data);
+    set({ user: response.data.user, isAuthenticated: true });
+  },
+
   // register
   register: async (data: any) => {
     await httpRequest.post("/api/auth/register", data);
@@ -19,7 +25,7 @@ export const useAuthStore = create<any>()((set) => ({
 
   // refresh
   refreshToken: async () => {
-    await httpRequest.post("/api/auth/refresh-token")
+    await httpRequest.post("/api/auth/refresh-token");
   },
 
   // logout
