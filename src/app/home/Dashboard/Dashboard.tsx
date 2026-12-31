@@ -28,6 +28,7 @@ import DashboardBalanceChart from "./DashboardBalanceChart";
 import DashboardLeadSource from "./DashboardLeadSource";
 import DashboardTopDeals from "./DashboardTopDeals";
 import fetcher from "../../../libs/fetcher";
+import DashboardAiInsightCard from "./DashboardAiInsightCard";
 
 const Dashboard = () => {
   const { data, isLoading, error } = useSWR(
@@ -200,7 +201,7 @@ const Dashboard = () => {
           </div>
 
           {/* AI inghit CARD */}
-          <div>AI Insight</div>
+          <DashboardAiInsightCard />
           {/* Leadds source */}
           <DashboardLeadSource leads={leads} />
           {/* top deals */}

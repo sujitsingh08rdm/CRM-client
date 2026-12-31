@@ -6,6 +6,7 @@ import SecurityCard from "./SecurityCard";
 
 function Settings() {
   const { user, updateUser, logout } = useAuthStore((state) => state);
+  console.log(user);
 
   return (
     <div className="space-y-4 max-w-4xl">

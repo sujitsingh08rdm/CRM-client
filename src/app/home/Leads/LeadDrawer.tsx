@@ -1,4 +1,13 @@
-import { Building2, Mail, Pencil, Phone, Trash, Wand2 } from "lucide-react";
+import {
+  AlertCircle,
+  Building2,
+  Mail,
+  Pencil,
+  Phone,
+  Sparkles,
+  Trash,
+  Wand2,
+} from "lucide-react";
 import { Avatar } from "../../../components/Avatar";
 import { Badge } from "../../../components/Badge";
 import { Drawer } from "../../../components/Dialog";
@@ -9,14 +18,51 @@ import {
   type LeadPriority,
   type LeadStage,
 } from "../../../libs/constants";
-import { currency } from "../../../libs/utils";
+import { cn, currency } from "../../../libs/utils";
 import moment from "moment";
+import { useState } from "react";
+import Spinner from "../../../components/Spinner";
+import AiEmailDialog from "../../../components/AiEmailDailog";
+import httpRequest from "../../../libs/http-request";
+import { toast } from "sonner";
 
 const LeadDrawer = ({ open, onClose, lead, onEdit, onDelete }: any) => {
+  const [summary, setSummary] = useState<any>(null);
+  const [loadingSummary, setLoadingSummary] = useState(false);
+  const [emailOpen, setEmailOpen] = useState(false);
+
+  const runSummary = async () => {
+    setLoadingSummary(true);
+    try {
+      const { data } = await httpRequest.post("/api/ai/lead-summary", {
+        leadId: lead._id,
+      });
+
+      if (data.success) {
+        setSummary(data);
+        toast.success("Summarized Lead");
+      } else {
+        toast.error(data.message || "Could not generate email");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Could not summarize lead");
+    } finally {
+      setLoadingSummary(false);
+    }
+  };
+
   if (!lead) {
     return null;
   }
   const stage = STAGE_STYLES[lead.status as LeadStage] || STAGE_STYLES.New;
+
+  const riskTone =
+    summary?.riskScore >= 66
+      ? "text-rose-600"
+      : summary?.riskScore >= 33
+        ? "text-amber-600"
+        : "text-green-700";
+
   return (
     <>
       <Drawer open={open} onClose={onClose} title="Lead details">
@@ -68,25 +114,23 @@ const LeadDrawer = ({ open, onClose, lead, onEdit, onDelete }: any) => {
         )}
         {/* AI summary */}
 
-        {/*
-        <div className="mt-5 rounded-2xl border border-brand-100 bg-brand-50/60 p-4">
+        <div className="mt-5 rounded-2xl border bg-nb-muted p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-sm font-semibold text-brand-800">
               <Sparkles className="h-4 w-4" /> AI Lead Summary
             </div>
             {!summary && (
-              <Button
-                size="sm"
-                variant="subtle"
+              <button
+                disabled={loadingSummary}
+                className={cn("nb-btn", loadingSummary && "cursor-not-allowed")}
                 onClick={runSummary}
-                loading={loadingSummary}
               >
                 Analyze
-              </Button>
+              </button>
             )}
           </div>
 
-          {loadingSummary && <Spinner className="p-4" />}
+          {loadingSummary && <Spinner />}
 
           {summary && (
             <div className="mt-3 space-y-3 animate-fade-up">
@@ -118,10 +162,13 @@ const LeadDrawer = ({ open, onClose, lead, onEdit, onDelete }: any) => {
             </div>
           )}
         </div>
-*/}
+
         {/* Actions */}
         <div className="mt-5 grid grid-cols-2 gap-2">
-          <button className="col-span-2 nb-btn-info shadow-none">
+          <button
+            onClick={() => setEmailOpen(true)}
+            className="col-span-2 nb-btn-info shadow-none"
+          >
             <Wand2 />
             Generate AI Email
           </button>
@@ -153,6 +200,11 @@ const LeadDrawer = ({ open, onClose, lead, onEdit, onDelete }: any) => {
           </span>
         </p>
       </Drawer>
+      <AiEmailDialog
+        open={emailOpen}
+        onClose={() => setEmailOpen(false)}
+        lead={lead}
+      />
     </>
   );
 };

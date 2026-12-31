@@ -24,8 +24,6 @@ function ChartTooltip({ active, payload, label, prefix = "", unit = "" }: any) {
 }
 
 const DashboardEngagementChart = ({ trend }: any) => {
-  console.log(trend);
-
   const count = trend.map((t: any) => t.leads);
   const max = Math.max(...count, 1);
   const maxIndex = count.indexOf(max);
