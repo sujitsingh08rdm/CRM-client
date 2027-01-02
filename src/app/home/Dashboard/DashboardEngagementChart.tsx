@@ -24,8 +24,6 @@ function ChartTooltip({ active, payload, label, prefix = "", unit = "" }: any) {
 }
 
 const DashboardEngagementChart = ({ trend }: any) => {
-  console.log(trend);
-
   const count = trend.map((t: any) => t.leads);
   const max = Math.max(...count, 1);
   const maxIndex = count.indexOf(max);
@@ -103,7 +101,7 @@ const DashboardEngagementChart = ({ trend }: any) => {
           maxBarSize={42}
           label={renderPeak}
         >
-          {trend.map((t: any, i: any) => (
+          {trend.map((_t: any, i: any) => (
             <Cell key={i} fill={i === maxIndex ? "#0369a1" : "#bae6fd"} />
           ))}
         </Bar>

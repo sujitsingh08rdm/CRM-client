@@ -1,16 +1,17 @@
 import { Search, Bell, Menu, ChevronDown, User, LogOut } from "lucide-react";
+
+import { useNavigate } from "react-router";
+import { useAuthStore } from "../../zustand";
 import {
-  Avatar,
   Dropdown,
   DropdownItem,
   DropdownLabel,
   DropdownSeparator,
-} from "../ui";
-import { useAuth } from "../../context/AuthContext";
-import { useNavigate } from "react-router";
+} from "./Dropdown";
+import { Avatar } from "../../components/Avatar";
 
 export function Topbar({ onMenuClick }: any) {
-  const { user, logout } = useAuth();
+  const { user, logout } = useAuthStore();
   const navigate = useNavigate();
 
   return (
