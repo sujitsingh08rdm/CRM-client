@@ -101,7 +101,7 @@ const DashboardEngagementChart = ({ trend }: any) => {
           maxBarSize={42}
           label={renderPeak}
         >
-          {trend.map((t: any, i: any) => (
+          {trend.map((_t: any, i: any) => (
             <Cell key={i} fill={i === maxIndex ? "#0369a1" : "#bae6fd"} />
           ))}
         </Bar>

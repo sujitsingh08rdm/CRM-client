@@ -1,5 +1,4 @@
 import { Shield } from "lucide-react";
-import { Avatar } from "../../../components/Avatar";
 import { Badge } from "../../../components/Badge";
 import moment from "moment";
 

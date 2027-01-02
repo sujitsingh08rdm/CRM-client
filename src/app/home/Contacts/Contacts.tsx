@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import PageHeader from "../../../components/PageHeader";
 import StatsTile from "../../../components/StatsTile";
-import { useEffect, useMemo, useState, type ChangeEvent } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import ContactTagChip from "./ContactTagChip";
 import FullScreenLoader from "../../../components/FullScreenLoader";
