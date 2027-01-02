@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Login from "./app/auth/Login";
 import Register from "./app/auth/Register";
 import NotFound from "./components/NotFound";
