@@ -3,7 +3,7 @@ import type { ChildrenInterface } from "../../types/ChildrenInterface";
 import ThemeToggle from "../../components/ToggleTheme";
 import { useAuthStore } from "../../zustand";
 import FullScreenLoader from "../../components/FullScreenLoader";
-import { Navigate } from "react-router";
+import { Navigate } from "react-router-dom";
 
 const AuthShell = ({ children }: ChildrenInterface) => {
   const { isAuthenticated, isLoading } = useAuthStore((state) => state);
